@@ -61,8 +61,8 @@ services:
       - DATA_DIR=/data
       - APP_URL=https://{{ .S.AppDomain }}
       - MCP_AUTH_TOKEN={{ stable_secret "mcp_token" | sha256sum }}
-    # upstream: ttl.sh/cloner-cloud-lazycat-app-browser-use-1.0.13-9276150b9ffe:24h@sha256:9a6943e89505545158509e5b9f2cb4376a064e7ed35747f8499d628a92af86fe
-    image: registry.lazycat.cloud/peter/cloner-cloud-lazycat-app-browser-use-1.0.13-9276150b9ffe:06cb69e34124c6de
+    # upstream: ttl.sh/cloner-cloud-lazycat-app-browser-use-1.0.14-9276150b9ffe:24h@sha256:09e2067c6f2f47391d1a4d1633a85c6183aa0198146c89dc24cf4361caf12e64
+    image: registry.lazycat.cloud/peter/cloner-cloud-lazycat-app-browser-use-1.0.14-9276150b9ffe:161473437c4aa371
     shm_size: 2gb
     user: "0:0"
 usage: |

@@ -9,13 +9,13 @@ fingerprint: sha256:9276150b9ffea6aa158078752588aa3470fa36b50adb2cd8ab06c29d8217
 status: packaged
 images:
     - id: web
-      source_ref: ttl.sh/cloner-cloud-lazycat-app-browser-use-1.0.13-9276150b9ffe:24h@sha256:9a6943e89505545158509e5b9f2cb4376a064e7ed35747f8499d628a92af86fe
-      source_digest: sha256:9a6943e89505545158509e5b9f2cb4376a064e7ed35747f8499d628a92af86fe
-      runtime_ref: registry.lazycat.cloud/peter/cloner-cloud-lazycat-app-browser-use-1.0.13-9276150b9ffe:06cb69e34124c6de
+      source_ref: ttl.sh/cloner-cloud-lazycat-app-browser-use-1.0.14-9276150b9ffe:24h@sha256:09e2067c6f2f47391d1a4d1633a85c6183aa0198146c89dc24cf4361caf12e64
+      source_digest: sha256:09e2067c6f2f47391d1a4d1633a85c6183aa0198146c89dc24cf4361caf12e64
+      runtime_ref: registry.lazycat.cloud/peter/cloner-cloud-lazycat-app-browser-use-1.0.14-9276150b9ffe:161473437c4aa371
 application:
     package: cloud.lazycat.app.browser-use
-    version: 1.0.13
-    lpk_sha256: 5fffd7dda54f2cfe5e20554f7879c51013e41ca2b796d879420cc3e50cc73de6
+    version: 1.0.14
+    lpk_sha256: d4f051e103534cd6992fbc290e599fcfdc653470883226d5bede390b8235ff18
     changelog: |-
         Upstream 1.0.13
         **Stealth browser infrastructure for AI agents.**
@@ -26,4 +26,4 @@ application:
         - README, PyPI summary and MCP registry lead with the new positioning.
 
         Install: `pip install 'browser-use==1.0.12'`
-packaged_at: 2026-12-17T08:06:01.061115077Z
+packaged_at: 2026-12-17T08:31:38.978707431Z
