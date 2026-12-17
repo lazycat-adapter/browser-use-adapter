@@ -1,0 +1,72 @@
+application:
+    background_task: true
+    health_check:
+        start_period: 120s
+        test_url: http://web:8000/api/health
+    injects:
+        - auth_required: true
+          do:
+            - params:
+                appDomain: '{{ .S.AppDomain }}'
+                boxDomain: '{{ .S.BoxDomain }}'
+              src: file:///lzcapp/pkg/content/lazycat-injects/file-bridge.js
+          id: lazycat-file-bridge
+          "on": request
+          when:
+            - /__lazycat_file_bridge/*
+        - auth_required: true
+          do:
+            - params:
+                diskRoot: /_lzc/files/home
+                fallbackMime: application/octet-stream
+                fileBridgeRoot: /__lazycat_file_bridge
+                hooks:
+                    downloadAnchor: true
+                    fileInput: true
+                    fileSystemAccess: true
+                locale: auto
+              src: file:///lzcapp/pkg/content/lazycat-injects/lzc-file-chooser-inject.js
+          id: open-save-chooser
+          "on": browser
+          unless:
+            - /api/*
+            - /vnc/*
+            - /mcp
+            - /_lzc/*
+            - /__lazycat_file_bridge/*
+          when:
+            - /*
+    multi_instance: false
+    public_path:
+        - /api/health
+        - /mcp
+    subdomain: browser-use
+    upstreams:
+        - backend: http://web:6080
+          location: /vnc/
+        - backend: http://web:8000
+          disable_trim_location: true
+          location: /
+          use_backend_host: false
+services:
+    web:
+        binds:
+            - /lzcapp/var/browser-use:/data
+        environment:
+            - TZ=Asia/Shanghai
+            - IN_DOCKER=True
+            - ANONYMIZED_TELEMETRY=false
+            - BROWSER_USE_SETUP_LOGGING=true
+            - DISPLAY=:99
+            - DATA_DIR=/data
+            - APP_URL=https://{{ .S.AppDomain }}
+            - MCP_AUTH_TOKEN={{ stable_secret "mcp_token" | sha256sum }}
+        image: embed:web@sha256:6de66436dcfb2d2fdd9c83deb3b8c171e27df6854ae9c32a30f1c9f8a3014035
+        shm_size: 2gb
+        user: "0:0"
+usage: |
+    首次打开请先在左侧「大模型配置 (BYOK)」填入 OpenAI、DeepSeek、通义千问、Anthropic、Google 或本地 Ollama 的 API Key 与模型名。
+    遇到登录或滑块验证码时，可在右侧 noVNC 实时画面中直接人工接管操作。
+    外部 Agent（如 Claude Code / Codex）可通过右上角「复制 MCP 配置」获取 `/mcp` 地址与 Bearer Token 远程调用。
+    浏览器配置、登录态（chrome_profile）与下载文件持久保存在 /lzcapp/var/browser-use。
+    提示：本应用为基于开源 browser-use 构建的社区移植版，不包含官方付费云端代理 IP 池；运行浏览器建议微服保有 2GB 以上可用内存。
