@@ -1,0 +1,29 @@
+version: 2
+source:
+    kind: git
+    version: 1.0.12
+    ref: refs/tags/1.0.12
+    revision: 6cc0b70b6d20d43d41d20fd9c30e4e4888c78feb
+    tag: 1.0.12
+fingerprint: sha256:9276150b9ffea6aa158078752588aa3470fa36b50adb2cd8ab06c29d8217d403
+status: packaged
+images:
+    - id: web
+      source_ref: ttl.sh/cloner-cloud-lazycat-app-browser-use-1.0.13-9276150b9ffe:24h@sha256:9a6943e89505545158509e5b9f2cb4376a064e7ed35747f8499d628a92af86fe
+      source_digest: sha256:9a6943e89505545158509e5b9f2cb4376a064e7ed35747f8499d628a92af86fe
+      runtime_ref: registry.lazycat.cloud/peter/cloner-cloud-lazycat-app-browser-use-1.0.13-9276150b9ffe:06cb69e34124c6de
+application:
+    package: cloud.lazycat.app.browser-use
+    version: 1.0.13
+    lpk_sha256: 5fffd7dda54f2cfe5e20554f7879c51013e41ca2b796d879420cc3e50cc73de6
+    changelog: |-
+        Upstream 1.0.13
+        **Stealth browser infrastructure for AI agents.**
+
+        - The action highlight is drawn with the DevTools overlay, not an element injected into the page: pages and their scripts never see it (#6611).
+        - browser-harness 0.1.16: CLI usage events carry sizes only, background-tab screenshots on cloud browsers, opt-in CDP deny list.
+        - Bedrock strict-tool fix for OpenRouter models (#6600).
+        - README, PyPI summary and MCP registry lead with the new positioning.
+
+        Install: `pip install 'browser-use==1.0.12'`
+packaged_at: 2026-12-17T08:06:01.061115077Z
